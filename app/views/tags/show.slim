@@ -8,7 +8,7 @@ div
   = sanitize(@tag.children.sort_by(&:name).map { |child| link_to(child.name, tag_path(child)) }.join(', '))
 - if @additional_tags.present?
   p
-    = "Plus: #{@additional_tags.map(&:name).join(', ')}"
+    = "Plus: #{@additional_tags.map { link_to _1.name, tag_path(_1.name) }.join(', ')}".html_safe
 div
   p Add more tags?
   = form_tag(tag_path(@tag.name), id: 'add-more-tags', method: 'get') do
