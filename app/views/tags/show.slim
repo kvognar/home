@@ -14,8 +14,9 @@ div
   = form_tag(tag_path(@tag.name), id: 'add-more-tags', method: 'get') do
 
     .flex-row.input-large
-      = select_tag(:plus_tags, options_from_collection_for_select(@tag_options, :name, :name), { multiple: :multiple, class: 'tag-picker'})
-      = submit_tag 'Go', id: 'add-more-tags-button'
+      = select_tag('plus_tags[]', options_from_collection_for_select(@tag_options, :name, :name), { multiple: :multiple, class: 'tag-picker'})
+      button type='submit' id = 'add-more-tags-button'
+        | Go
 
 
 - @days.each do |day|
