@@ -6,6 +6,16 @@ h1.tag-title
   span = @tag.name
 div
   = sanitize(@tag.children.sort_by(&:name).map { |child| link_to(child.name, tag_path(child)) }.join(', '))
+- if @additional_tags.present?
+  p
+    = "Plus: #{@additional_tags.map(&:name).join(', ')}"
+div
+  p Add more tags?
+  = form_tag(tag_path(@tag.name), id: 'add-more-tags', method: 'get') do
+
+    .flex-row.input-large
+      = select_tag(:plus_tags, options_from_collection_for_select(@tag_options, :name, :name), { multiple: :multiple, class: 'tag-picker'})
+      = submit_tag 'Go', id: 'add-more-tags-button'
 
 
 - @days.each do |day|

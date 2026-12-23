@@ -13,7 +13,7 @@ class DaysController < ApplicationController
   end
 
   def show
-    @day = Day.includes(:photo_of_the_day, :comments, media_sessions: { media_consumption: :media_work }).friendly.find(params[:id])
+    @day = Day.with_dependencies.friendly.find(params[:id])
   end
 
   def index

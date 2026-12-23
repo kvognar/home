@@ -1,14 +1,24 @@
 class TagsController < ApplicationController
 
   def show
-    if params[:legacy].present?
-      @tag = LegacyTag.find(params[:id])
-      @days = @tag.days.includes(:photo_of_the_day).paginate(page: params[:page])
-    else
-      @tag = Tag.find_by(name: params[:id])
-      return not_found if @tag.nil?
-      @days = Day.published.recent.joins(:taggings).where(taggings: { tag:  @tag.self_and_descendants}).distinct.paginate(page: params[:page])
+    @tag = Tag.find_by(name: params[:id])
+    return not_found if @tag.nil?
+    if params[:plus_tags]
+      @additional_tags = Tag.where(name: params[:plus_tags])
     end
+
+    if @additional_tags.present?
+      common_tag_day_ids = (@additional_tags.to_a + [@tag]).map do |tag|
+        tag.self_and_descendants.map(&:day_ids).flatten.uniq
+      end.inject(:&)&.flatten
+      @days = Day.where(id: common_tag_day_ids)
+    else
+      @days = Day.joins(:taggings).where(taggings: { tag:  @tag.self_and_descendants})
+    end
+
+    @days = @days.published.recent.distinct.paginate(page: params[:page])
+
+    @tag_options = Tag.all.order(name: :asc)
   end
 
   def people

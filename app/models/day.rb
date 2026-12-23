@@ -73,6 +73,10 @@ class Day < ApplicationRecord
     day
   end
 
+  def Day.with_dependencies
+    includes(:photo_of_the_day, :comments, media_sessions: { media_consumption: :media_work })
+  end
+
 
   def has_photo?
     photo_of_the_day.present?

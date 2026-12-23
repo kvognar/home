@@ -271,9 +271,7 @@ input, textarea {
   border-radius: 3px;
   border: 1px solid var(--border-color);
 
-  margin-top: 5px;
   padding: 6px 12px;
-
 }
 
 input.form-control, textarea.form-control, .select2 {
@@ -333,6 +331,9 @@ select {
 .input-medium {
   width: 300px;
 }
+.input-large {
+  width: 500px;
+}
 .input-full {
   width: 100%;
 }
@@ -373,3 +374,9 @@ pre {
   padding: 2px;
 }
 
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+}
