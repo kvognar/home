@@ -1,0 +1,4 @@
+= link_to tag.name, tag_url(tag)
+- if admin?
+  .fav-container
+    = link_to '✦', '#', class: "feature-toggle #{tagging.featured ? 'favorited' : nil }", data: { tagging_id: tagging.id }

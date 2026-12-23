@@ -23,7 +23,12 @@ class TagsController < ApplicationController
 
   def people
     people_tag = Tag.find_by_name('people')
-    @people = people_tag.descendants.includes(:photos).sort_by(&:name)
+    @people = people_tag.descendants.includes(:photos).order(name: :asc)
+    @featured_photos_by_tag_id = Hash.new { |h, k| h[k] = [] }
+    featured_taggings = Tagging.where(tag: @people, featured: true).includes(:photo)
+    featured_taggings.each do |tagging|
+      @featured_photos_by_tag_id[tagging.tag_id] << tagging.photo
+    end
   end
 
   def index

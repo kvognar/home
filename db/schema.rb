@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_20_030251) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_23_015821) do
   create_table "badges", id: :integer, charset: "utf8mb3", force: :cascade do |t|
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
@@ -237,7 +237,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_20_030251) do
     t.integer "tag_id", null: false
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
+    t.boolean "featured", default: false, null: false
     t.index ["day_id"], name: "index_taggings_on_day_id"
+    t.index ["featured"], name: "index_taggings_on_featured"
     t.index ["tag_id"], name: "index_taggings_on_tag_id"
   end
 

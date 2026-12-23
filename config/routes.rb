@@ -37,6 +37,11 @@ Rails.application.routes.draw do
       end
     end
     resources :media_images, only: :create
+    resources :taggings do
+      member do
+        put 'toggle_feature'
+      end
+    end
 
     post 'migrate', to: 'migrations#migrate'
     put 'migrate/:number', to: 'migrations#update_migrate'

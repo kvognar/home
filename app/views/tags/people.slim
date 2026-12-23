@@ -4,8 +4,9 @@
   .masonry
     - @people.each do |person|
       a.masonry-brick href=tag_url(person)
-        - if person.preview_photo.nil?
+        - photo = @featured_photos_by_tag_id[person.id]&.sample || person.preview_photo
+        - if photo.nil?
           .photo-placeholder = '☂'
         - else
-          = image_tag(person.preview_photo.photo.url(:medium), alt: person.name)
+          = image_tag(photo.photo.url(:medium), alt: person.name)
         .tag-name = person.name

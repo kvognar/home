@@ -30,7 +30,11 @@ article.day
         - elsif day.favorite?
           = link_to '♥', favorite_days_path, class: 'favorited', title: 'See other favorites'
     .tags
-      = day.tags.map { |t| link_to t.name, tag_url(t) }.join(' • ').html_safe
+      - taggings = day.taggings.to_a
+      - taggings.each do |tagging|
+        = render partial: '/days/tag_link', locals: { tag: tagging.tag, tagging: tagging }
+        - unless tagging == taggings.last
+          span = ' • '
     .media-summary
       - day.media_sessions.group_by { |i| i.media_work.medium }.each do |medium, sessions|
         .medium-list

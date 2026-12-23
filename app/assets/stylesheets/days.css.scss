@@ -71,10 +71,9 @@
         margin: 1rem 1rem 1rem 0;
         display: inline-block;
       }
-      .fav-container {
-        display: inline-block;
-      }
-
+    }
+    .fav-container {
+      display: inline-block;
     }
   }
 
@@ -538,6 +537,14 @@ div.susurrus {
 
 .favorite-toggle {
   font-size: 2rem;
+
+}
+
+.feature-toggle {
+  margin-left: 4px;
+}
+
+.feature-toggle, .favorite-toggle {
   &.favorited {
     color: gold;
   }

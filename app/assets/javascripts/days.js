@@ -6,6 +6,7 @@ $(document).on('turbolinks:load', function () {
 
 µ.readyDaysJs = function () {
 	$('.favorite-toggle').on('click', µ.toggleFavorite);
+  $('.feature-toggle').on('click', µ.toggleTaggingFavorite);
 };
 
 
@@ -29,4 +30,26 @@ $(document).on('turbolinks:load', function () {
 			alert(response.responseJSON.error);
 		}
 	})
+}
+
+µ.toggleTaggingFavorite = function(event) {
+  event.preventDefault();
+
+  const $button = $(event.currentTarget);
+
+  $.ajax({
+    type: 'PUT',
+    url: '/api/taggings/' + $button.data('tagging-id') + '/toggle_feature',
+    success: function(response) {
+      if (response.featured) {
+        $button.addClass('favorited');
+      } else {
+        $button.removeClass('favorited')
+      }
+    },
+    error: function(response) {
+      console.log(response);
+      alert(response.responseJSON.error);
+    }
+  })
 }
