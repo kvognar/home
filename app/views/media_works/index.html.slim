@@ -1,12 +1,13 @@
-h1 Medialog
+.content-container
+  h1 Medialog
 
-- if admin?
-  = link_to 'New Media work', new_media_work_path
+  - if admin?
+    = link_to 'New Media work', new_media_work_path
 
-= render partial: 'search'
+  = render partial: 'search'
 
-#media-work-list-container
-  = render partial: 'media_works'
+  #media-work-list-container
+    = render partial: 'media_works'
 
 
 

@@ -460,8 +460,14 @@ div.susurrus {
 }
 
 .your-song {
+  margin: 0 auto;
+  max-width: 90vw;
 
   .row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
     height: 90vh;
     .scrollable-col {
       height: 100%;
@@ -473,6 +479,12 @@ div.susurrus {
     }
     .canvas-column {
       padding: 0;
+      width: 40%;
+      flex-basis: min-content;
+      .select2 {
+        margin-top: 8px;
+        margin-bottom: 16px;
+      }
     }
 
     * {
@@ -483,15 +495,17 @@ div.susurrus {
   .canvas-container {
     width: 100%;
     margin: 0 auto;
-    padding-right: 1rem;
     span.select2.select2-container.select2-container--default {
       width: 100%;
     }
   }
   canvas#sky {
-    margin: 1rem auto;
+    margin: 1rem 0;
     display: block;
     border: thin solid var(--border-color);
+  }
+  .day-container {
+    max-width: 70vw;
   }
 }
 

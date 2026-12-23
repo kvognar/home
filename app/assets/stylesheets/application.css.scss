@@ -380,3 +380,9 @@ pre {
   align-items: center;
   gap: 5px;
 }
+
+.content-container {
+  @media(min-width: 1000px) {
+    margin-left: 200px;
+  }
+}

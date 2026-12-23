@@ -1,22 +1,23 @@
-h1.tag-title
-  - @tag.ancestors.each do |ancestor|
-    span
-      = link_to(ancestor.name, tag_path(ancestor))
-      = ' > '
-  span = @tag.name
-div
-  = sanitize(@tag.children.sort_by(&:name).map { |child| link_to(child.name, tag_path(child)) }.join(', '))
-- if @additional_tags.present?
-  p
-    = "Plus: #{@additional_tags.map { link_to _1.name, tag_path(_1.name) }.join(', ')}".html_safe
-div
-  p Add more tags?
-  = form_tag(tag_path(@tag.name), id: 'add-more-tags', method: 'get') do
+.content-container
+  h1.tag-title
+    - @tag.ancestors.each do |ancestor|
+      span
+        = link_to(ancestor.name, tag_path(ancestor))
+        = ' > '
+    span = @tag.name
+  div
+    = sanitize(@tag.children.sort_by(&:name).map { |child| link_to(child.name, tag_path(child)) }.join(', '))
+  - if @additional_tags.present?
+    p
+      = "Plus: #{@additional_tags.map { link_to _1.name, tag_path(_1.name) }.join(', ')}".html_safe
+  div
+    p Add more tags?
+    = form_tag(tag_path(@tag.name), id: 'add-more-tags', method: 'get') do
 
-    .flex-row.input-large
-      = select_tag('plus_tags[]', options_from_collection_for_select(@tag_options, :name, :name), { multiple: :multiple, class: 'tag-picker'})
-      button type='submit' id = 'add-more-tags-button'
-        | Go
+      .flex-row.input-large
+        = select_tag('plus_tags[]', options_from_collection_for_select(@tag_options, :name, :name), { multiple: :multiple, class: 'tag-picker'})
+        button type='submit' id = 'add-more-tags-button'
+          | Go
 
 
 - @days.each do |day|
